@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ocho ideas para tus lavanderías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<style>
+/* Marca: Ecolaundry. Verde #64A70B, carbón #1A2021 y la tipografía Jost, medidos en ecolaundry.es. Sin logotipo.
+   Un solo control: «Siguiente». A la izquierda, el escenario; a la derecha, siempre la misma zona de lectura. */
+:root {
+  color-scheme: light;
+  --fondo: #F6F8F2; --blanco: #FFFFFF; --tinta: #1A2021; --tinta-2: #48574B; --linea: #D5DECB;
+  --marca: #64A70B; --marca-osc: #2C6400; --marca-suave: #E4F1D0; --claro: #D4E3C5; --contra: #A5381E;
+  --f: "Jost", "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  --sale: cubic-bezier(.16, 1, .3, 1);
+  --gi: max(clamp(16px, 3vw, 44px), env(safe-area-inset-left, 0px));
+  --gd: max(clamp(16px, 3vw, 44px), env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--f); font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; overflow: hidden; }
+::selection { background: var(--marca); color: var(--tinta); }
+:focus-visible { outline: 3px solid var(--marca-osc); outline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--marca-osc); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, .dice { text-wrap: balance; }
+svg { display: block; }
+
+.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.arriba { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--gd) 12px var(--gi); font-size: 15px; color: var(--tinta-2); min-height: 44px; }
+.arriba b { color: var(--tinta); font-weight: 600; }
+.arriba .avance { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--marca); width: calc(var(--w, 0) * 100%); transition: width .5s var(--sale); z-index: 1; }
+.arriba::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--linea); }
+.pasos-m { display: flex; gap: 5px; }
+.pasos-m i { width: 24px; height: 4px; border-radius: 2px; background: var(--linea); transition: background .3s; }
+.pasos-m i.on { background: var(--tinta); }
+.escena { overflow: hidden; position: relative; }
+.pie { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--gd) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gi); }
+.atras { background: transparent; border: 0; border-radius: 999px; color: var(--tinta-2); font-size: 16px; font-weight: 500; padding: 10px 12px 10px 6px; display: inline-flex; gap: 8px; align-items: center; }
+.atras:hover { color: var(--tinta); }
+.atras:disabled { opacity: 0; cursor: default; }
+.atras svg, .sig svg { width: 18px; height: 18px; }
+.sig { background: var(--tinta); color: var(--fondo); border: 0; border-radius: 999px; font-weight: 700; font-size: clamp(18px, 1.5vw, 22px); padding: 13px 26px 13px 32px; display: inline-flex; gap: 12px; align-items: center; transition: background .18s var(--sale), color .18s var(--sale), transform .18s var(--sale); }
+.sig:hover { background: var(--marca); color: var(--tinta); }
+.sig:active { transform: translateY(1px); }
+.sig:disabled { opacity: .3; cursor: default; background: var(--tinta); color: var(--fondo); }
+
+.rot { font-size: 13px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--tinta-2); }
+.nota { font-size: 15px; color: var(--tinta-2); }
+
+/* Escenario a la izquierda, lectura a la derecha */
+.dos { height: 100%; display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.escenario { position: relative; overflow: hidden; background: var(--tinta); --th: clamp(108px, 19vh, 148px); }
+.lectura { display: grid; align-content: center; gap: clamp(12px, 2.2vh, 22px); padding: clamp(18px, 3vh, 36px) var(--gd) clamp(18px, 3vh, 36px) clamp(22px, 3.4vw, 56px); min-width: 0; }
+.nombre { font-size: 14px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--marca-osc); }
+.bloques { display: grid; }
+.bloque { grid-area: 1 / 1; display: grid; gap: clamp(12px, 2.2vh, 22px); align-content: start; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity .2s, transform .25s, visibility 0s .2s; }
+.bloque.ve { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform 0s, visibility 0s; }
+.bloque.ve .dice, .bloque.ve .grupo h3 { animation: emerge .8s var(--sale) .1s backwards; }
+.dice { font-size: clamp(26px, 2.9vw, 46px); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; }
+.bloque.ve li:not([data-k]), .bloque.ve .par, .bloque.ve .nota { animation: emerge .65s var(--sale) calc(var(--i, 0) * 110ms + 380ms) backwards; }
+.bloque li[data-k] { opacity: 0; transform: translateY(14px); transition: opacity .2s, transform .2s; }
+.bloque li[data-k].on { opacity: 1; transform: none; transition: opacity .5s var(--sale), transform .6s var(--sale); }
+.pasos { counter-reset: p; display: grid; }
+.pasos li { counter-increment: p; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding-block: 10px; border-top: 1px solid var(--linea); font-size: clamp(18px, 1.5vw, 23px); line-height: 1.3; }
+.pasos li::before { content: counter(p); font-weight: 700; color: var(--marca-osc); }
+.grupo { display: grid; gap: 4px; }
+.grupo h3 { font-size: 14px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.grupo.pro h3 { color: var(--marca-osc); } .grupo.con h3 { color: var(--contra); }
+.grupo li, .grupo .par { padding-block: clamp(6px, 1.1vh, 10px); border-top: 1px solid var(--linea); font-size: clamp(17px, 1.4vw, 21px); line-height: 1.3; }
+.par b { font-weight: 700; }
+
+/* Capas del escenario */
+.foto { position: absolute; inset: 0; margin: 0; clip-path: inset(0 0 0 0); transition: bottom .9s var(--sale), clip-path .8s var(--sale); }
+.foto::after { content: ""; position: absolute; inset: 0; background: #0E1512; opacity: 0; transition: opacity .7s var(--sale); }
+.d-tel[data-m="1"] .foto::after, .d-led[data-m="1"] .foto::after { opacity: .35; }
+.d-plano[data-m="1"] .foto { clip-path: inset(0 0 100% 0); }
+.d-led[data-m="1"] .foto img { --z: 1.12; }
+.foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); transition: transform 1.2s var(--sale); }
+[data-m="1"] .foto img { --z: 1.04; } [data-m="2"] .foto img { --z: 1.07; } [data-m="3"] .foto img { --z: 1.1; }
+.d-tira[data-m="1"] .foto { bottom: var(--th); }
+.d-tira[data-m="1"] .foto img { --z: 1; }
+.tinte, .lavado, .papel { position: absolute; inset: 0; }
+.lavado { z-index: 1; background: var(--fondo); opacity: 0; transition: opacity .6s var(--sale); }
+[data-m="1"] .lavado { opacity: 1; }
+.tinte { z-index: 3; background: rgba(26, 32, 33, .92); clip-path: inset(0 100% 0 0); transition: clip-path .45s var(--sale); }
+[data-m="3"] .tinte, [data-m="4"] .tinte { clip-path: inset(0 0 0 0); transition: clip-path .85s var(--sale); }
+.papel { z-index: 3; background: var(--fondo); opacity: .96; clip-path: inset(100% 0 0 0); transition: clip-path .45s var(--sale); }
+[data-m="4"] .papel { clip-path: inset(0 0 0 0); transition: clip-path .85s var(--sale); }
+.cifras, .evid { position: absolute; inset: 0; z-index: 4; display: grid; align-content: center; padding: clamp(20px, 4vw, 64px); pointer-events: none; }
+.cifras { gap: clamp(14px, 3.4vh, 34px); color: #fff; }
+.evid li, .evid h3 { opacity: 0; transform: translateY(24px); transition: opacity .2s, transform .25s; }
+[data-m="4"] .evid li, [data-m="4"] .evid h3 { opacity: 1; transform: none; transition: opacity .6s var(--sale), transform .8s var(--sale); transition-delay: calc(var(--i) * 200ms + 500ms); }
+.cifras li { display: grid; gap: 2px; position: relative; padding-top: 12px; }
+.cifras li::before { content: ""; position: absolute; left: 0; top: 0; width: min(100%, 440px); height: 2px; border-radius: 1px; background: var(--marca); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.cifras li > * { opacity: 0; transform: translateY(.7em); transition: opacity .2s, transform .25s; }
+[data-m="3"] .cifras li::before { transform: scaleX(1); transition: transform .8s var(--sale) calc(var(--i) * 240ms + 380ms); }
+[data-m="3"] .cifras li > * { opacity: 1; transform: none; transition: opacity .55s var(--sale), transform .75s var(--sale); transition-delay: calc(var(--i) * 240ms + 520ms + var(--j, 0) * 90ms); }
+.cifras li > :nth-child(2) { --j: 1; } .cifras li > :nth-child(3) { --j: 2; }
+.cifras.cuatro { gap: clamp(10px, 2.2vh, 22px); padding-block: clamp(14px, 3vh, 36px); }
+.cifras.cuatro .v { font-size: clamp(26px, 2.9vw, 44px); }
+.cifras .rot { color: var(--claro); }
+.cifras .v { font-size: clamp(30px, 3.7vw, 58px); font-weight: 700; line-height: 1.02; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+.cifras .d { font-size: clamp(15px, 1.2vw, 18px); color: var(--claro); max-width: 54ch; }
+.cifras .d b { color: #fff; font-weight: 600; }
+.evid { gap: 0; }
+.evid h3 { font-size: 14px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--tinta-2); padding-bottom: 10px; }
+.evid li { display: grid; gap: 2px; padding-block: clamp(10px, 2vh, 18px); border-top: 2px solid var(--tinta); font-size: clamp(18px, 1.55vw, 23px); line-height: 1.3; max-width: 60ch; }
+.evid li b { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--marca-osc); }
+.evid li.pend b { color: var(--contra); }
+.demo { position: absolute; z-index: 2; opacity: 0; visibility: hidden; transition: opacity .3s, transform .5s var(--sale), visibility 0s .3s; }
+[data-m="1"] .demo { opacity: 1; visibility: visible; transition: opacity .5s var(--sale) .3s, transform .9s var(--sale) .3s, visibility 0s; }
+
+/* Móvil dibujado */
+.demo.tel { right: 7%; bottom: 6%; transform: translateY(125%); }
+[data-m="1"] .demo.tel { transform: none; }
+.movil { width: clamp(190px, 19vw, 280px); aspect-ratio: 9 / 18.4; background: var(--blanco); border: 8px solid var(--tinta); border-radius: 34px; overflow: hidden; position: relative; box-shadow: 0 26px 50px rgba(26, 32, 33, .4); font-size: 14px; line-height: 1.3; color: var(--tinta); }
+.movil .capa { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; opacity: 0; transform: translateX(26px); transition: opacity .35s var(--sale), transform .5s var(--sale); }
+.movil[data-p="0"] .capa[data-c="0"], .movil[data-p="1"] .capa[data-c="1"], .movil[data-p="2"] .capa[data-c="2"] { opacity: 1; transform: none; }
+.busca { margin: 14px 12px 10px; border: 2px solid var(--tinta); border-radius: 999px; padding: 8px 14px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.busca svg { width: 15px; height: 15px; flex: none; }
+.mapa { position: relative; background: #E9EEE2; background-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0), linear-gradient(#fff 0 0), linear-gradient(#fff 0 0); background-size: 100% 9px, 100% 7px, 9px 100%, 7px 100%; background-position: 0 32%, 0 71%, 30% 0, 74% 0; background-repeat: no-repeat; overflow: hidden; }
+.pin { position: absolute; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #8A968C; }
+.pin::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }
+.pin.tu { background: var(--marca); width: 30px; height: 30px; }
+.pin.tu::after { inset: 8px; }
+.mapa .eti { position: absolute; background: var(--tinta); color: #fff; font-weight: 600; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+.ficha-m { padding: 12px; display: grid; gap: 8px; border-top: 2px solid var(--tinta); background: #fff; }
+.ficha-m b { font-size: 17px; }
+.ficha-m li { display: flex; gap: 8px; align-items: center; }
+.ficha-m li svg { width: 14px; height: 14px; color: var(--marca-osc); flex: none; }
+.ficha-m .llegar { background: var(--marca); border-radius: 999px; padding: 9px; text-align: center; font-weight: 700; }
+.ruta-m { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ruta-m path { fill: none; stroke: var(--marca-osc); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset .9s var(--sale) .25s; }
+.movil[data-p="2"] .ruta-m path { stroke-dashoffset: 0; }
+.movil .capa.una { grid-template-rows: none; }
+.escaner { place-items: center; align-content: center; gap: 14px; padding: 16px; text-align: center; font-weight: 600; }
+.escaner svg { width: 62%; border: 2px solid var(--tinta); border-radius: 10px; padding: 8px; background: #fff; }
+.resto { padding: 18px 14px; gap: 10px; align-content: center; font-weight: 600; }
+.resto span { border: 2px solid var(--tinta); border-radius: 999px; padding: 8px 14px; }
+.resto span.si { background: var(--tinta); color: #fff; }
+.bloqueo { background: var(--tinta); color: #fff; padding: 34px 10px 10px; gap: 8px; align-content: start; }
+.bloqueo .hora { font-size: 34px; font-weight: 700; text-align: center; margin-bottom: 8px; }
+.noti { background: #fff; color: var(--tinta); border-radius: 12px; padding: 9px 12px; display: grid; gap: 2px; }
+.noti small { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--marca-osc); }
+
+/* Planos */
+.demo.plano-d { inset: 0; display: grid; place-items: center; padding: clamp(14px, 4%, 44px); transform: scale(.94); }
+[data-m="1"] .demo.plano-d { transform: none; }
+.plano .zona { fill: #E4F1D0; }
+.plano { width: 100%; height: auto; max-height: 100%; }
+.plano .muro { fill: #fff; stroke: var(--tinta); stroke-width: 4; }
+.plano .maq { fill: var(--fondo); stroke: var(--tinta-2); stroke-width: 2; }
+.plano .ojo { fill: none; stroke: var(--tinta-2); stroke-width: 2; }
+.plano text { font-family: var(--f); font-size: 16px; fill: var(--tinta-2); font-weight: 500; }
+.plano text.fuerte { fill: var(--tinta); font-weight: 700; font-size: 19px; }
+.plano .traza { fill: none; stroke: var(--marca-osc); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.plano .traza.gris { stroke: #8A968C; }
+[data-m="1"] .plano .traza { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s var(--sale) .8s; }
+.plano .quien { fill: var(--tinta); visibility: hidden; }
+.plano .marca { fill: var(--marca); stroke: var(--tinta); stroke-width: 2; }
+
+/* Pantalla de anuncios */
+.demo.led-d { right: 9%; top: 50%; transform: translate(150%, -50%); }
+[data-m="1"] .demo.led-d { transform: translate(0, -50%); }
+.led { width: clamp(150px, 16vw, 240px); aspect-ratio: 9 / 16; border: 8px solid #05100A; border-radius: 10px; background: #05100A; position: relative; overflow: hidden; box-shadow: 0 0 70px rgba(255, 200, 120, .3); }
+.led .anuncio { position: absolute; inset: 0; display: grid; align-content: end; padding: 14px; gap: 4px; transform: translateY(100%); transition: transform .7s var(--sale); }
+.led .anuncio.on { transform: none; }
+.led .anuncio b { font-size: clamp(22px, 2.3vw, 34px); line-height: 1; font-weight: 700; }
+.led .anuncio span { font-size: 14px; font-weight: 600; }
+
+/* Proceso en tres pasos, al pie del escenario */
+.demo.tira { left: 0; right: 0; bottom: 0; height: var(--th); background: var(--fondo); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); transform: translateY(100%); }
+[data-m="1"] .demo.tira { transform: none; }
+.tira::before { content: ""; position: absolute; left: 0; top: 0; height: 6px; border-radius: 0 3px 3px 0; background: var(--marca); width: calc((var(--p, 0) + 1) * 33.34%); transition: width .9s var(--sale); }
+.tira li { padding: clamp(14px, 2.2vh, 20px) clamp(12px, 1.6vw, 22px) 8px; display: grid; gap: 2px; align-content: start; opacity: .25; transition: opacity .5s var(--sale); border-left: 1px solid var(--linea); }
+.tira li:first-child { border-left: 0; }
+.tira li.on { opacity: 1; }
+.tira li b { font-size: clamp(17px, 1.6vw, 25px); font-weight: 700; line-height: 1.1; }
+.tira li span:last-child { font-size: 15px; color: var(--tinta-2); line-height: 1.25; }
+
+/* Portada y capítulos */
+.lamas { position: absolute; inset: clamp(16px, 4%, 40px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lamas figure { position: relative; overflow: hidden; margin: 0; background: #2A3331; }
+.lamas figure:nth-child(1) { margin-block: 9% 0; }
+.lamas figure:nth-child(2) { margin-block: 0 9%; }
+.lamas figure:nth-child(3) { margin-block: 15% 4%; }
+.lamas img, .mosaico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portada .escenario, .cap .escenario { background: var(--fondo); }
+.h-heroe { font-size: clamp(38px, 4.8vw, 78px); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.frase { font-size: clamp(19px, 1.7vw, 26px); line-height: 1.38; }
+.mosaico { position: absolute; inset: clamp(16px, 4%, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mosaico figure { position: relative; overflow: hidden; margin: 0; background: #2A3331; }
+.mosaico figcaption { position: absolute; left: 0; bottom: 0; background: var(--fondo); border-top-right-radius: 10px; font-weight: 700; font-size: clamp(17px, 1.6vw, 24px); padding: 9px 16px 7px 14px; line-height: 1.1; }
+.cuenta { font-size: clamp(64px, 9vw, 140px); font-weight: 700; line-height: .8; color: #5A980A; letter-spacing: -.04em; }
+
+/* Pantallas de texto a todo lo ancho */
+.plena { height: 100%; overflow-y: auto; display: grid; align-content: center; gap: clamp(12px, 2.4vh, 28px); padding: clamp(14px, 2.4vh, 28px) var(--gd) clamp(14px, 2.4vh, 28px) var(--gi); }
+.plena > * { width: 100%; max-width: 1260px; margin-inline: auto; }
+[data-d] { opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .3s; }
+[data-d].ve { opacity: 1; transform: none; transition: opacity .6s var(--sale), transform .7s var(--sale); transition-delay: calc(var(--i, 0) * 220ms + 250ms); }
+.leer li { display: grid; grid-template-columns: clamp(190px, 26%, 300px) minmax(0, 1fr); gap: 24px; align-items: baseline; padding-block: clamp(12px, 2.2vh, 22px); border-top: 2px solid var(--tinta); }
+.leer li b { font-size: clamp(21px, 2.1vw, 31px); font-weight: 700; line-height: 1.1; }
+.leer li span { font-size: clamp(18px, 1.6vw, 24px); }
+.tabla-c { overflow-x: auto; }
+.tabla-c table { border-collapse: collapse; width: 100%; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.28; }
+.tabla-c th { text-align: left; padding: 8px 14px 8px 0; font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--tinta-2); font-weight: 600; border-bottom: 2px solid var(--tinta); }
+.tabla-c td { padding: clamp(4px, .9vh, 10px) 14px clamp(4px, .9vh, 10px) 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabla-c td.n { font-weight: 700; white-space: nowrap; }
+.tabla-c tr.cabcap td { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--marca-osc); font-weight: 700; padding-top: clamp(6px, 1.4vh, 16px); padding-bottom: 0; border-bottom: 0; }
+.tabla-c tr[data-d] { opacity: 1; transform: none; }
+.tabla-c tr[data-d] td { opacity: 0; transform: translateX(-18px); transition: opacity .2s, transform .25s; }
+.tabla-c tr[data-d].ve td { opacity: 1; transform: none; transition: opacity .5s var(--sale), transform .7s var(--sale); transition-delay: calc(var(--i, 0) * 110ms + var(--c, 0) * 55ms + 200ms); }
+.tabla-c td:nth-child(2) { --c: 1; } .tabla-c td:nth-child(3) { --c: 2; } .tabla-c td:nth-child(4) { --c: 3; } .tabla-c td:nth-child(5) { --c: 4; } .tabla-c td:nth-child(6) { --c: 5; }
+.tabla-c tr.cabcap td { position: relative; }
+.tabla-c tr.cabcap td::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 140px; height: 3px; border-radius: 2px; background: var(--marca); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.tabla-c tr.cabcap.ve td::after { transform: scaleX(1); transition: transform .8s var(--sale) .15s; }
+.tabla-c tr.ahora:not(.cabcap) td { animation: realce 1.6s ease-out calc(var(--i, 0) * 110ms + 700ms) backwards; }
+.fuentes { columns: 2; column-gap: 48px; font-size: clamp(16px, 1.25vw, 18px); }
+.fuentes li { break-inside: avoid; padding-block: 8px; border-top: 1px solid var(--linea); }
+.fuentes b { font-weight: 700; }
+
+@media (max-width: 900px) {
+  .escena { overflow-y: auto; }
+  .dos { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; height: auto; min-height: 100%; align-content: start; }
+  .escenario { height: 44vh; transition: height .6s var(--sale); --th: 124px; }
+  [data-m="3"] .escenario, [data-m="4"] .escenario { height: 64vh; }
+  .idea:has(.cuatro)[data-m="3"] .escenario { height: 78vh; }
+  .cifras { gap: 14px; }
+  .lectura { align-content: start; padding: 20px var(--gd) 28px var(--gi); }
+  .movil { width: 150px; border-width: 6px; border-radius: 24px; font-size: 11px; }
+  .demo.tel { right: 5%; bottom: 4%; }
+  .tira li { padding-inline: 10px; }
+  .tira li b { font-size: 15px; }
+  .tira li span:last-child { font-size: 13px; }
+  .plano text { font-size: 21px; } .plano text.fuerte { font-size: 24px; }
+  .evid li { font-size: 16px; }
+  .leer li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .fuentes { columns: 1; }
+  .tabla-c table, .tabla-c tbody, .tabla-c tr, .tabla-c td { display: block; }
+  .tabla-c thead { display: none; }
+  .tabla-c tr { padding-block: 10px; border-bottom: 2px solid var(--tinta); }
+  .tabla-c tr.cabcap { border-bottom: 0; padding-bottom: 0; }
+  .tabla-c td { border: 0; padding: 2px 0; }
+  .tabla-c td[data-r]::before { content: attr(data-r) ": "; font-weight: 600; }
+  .plena { align-content: start; }
+  .pasos-m i { width: 14px; }
+}
+/* Coreografía: máscaras, escala y continuidad. Cada escena se construye una vez y queda quieta. */
+@keyframes emerge { from { opacity: 0; transform: translateY(.5em); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@keyframes destapa-d { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes destapa-a { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes asienta { from { transform: scale(1.2); } to { transform: scale(1); } }
+@keyframes realce { from { background: var(--marca-suave); } to { background: transparent; } }
+.idea.entra .foto { animation: destapa-d .95s var(--sale) backwards; }
+.idea.entra .foto img { animation: asienta 1.3s var(--sale) backwards; }
+.idea.entra .nombre { animation: emerge .6s var(--sale) .3s backwards; }
+.cap.entra .cuenta { animation: emerge .9s var(--sale) .3s backwards; }
+.cap.entra .lectura h2 { animation: emerge .8s var(--sale) .45s backwards; }
+.cap.entra .lectura .frase { animation: emerge .7s var(--sale) .6s backwards; }
+.cap.entra .mosaico figure { animation: destapa-a .9s var(--sale) calc(var(--i) * 110ms + 200ms) backwards; }
+.cap.entra .mosaico img { animation: asienta 1.4s var(--sale) calc(var(--i) * 110ms + 200ms) backwards; }
+.portada.entra .lamas figure { animation: destapa-a 1s var(--sale) calc(var(--i) * 130ms) backwards; }
+.portada.entra .lamas img { animation: asienta 1.6s var(--sale) calc(var(--i) * 130ms) backwards; }
+.portada.entra .lectura > * { animation: emerge .8s var(--sale) calc(var(--i) * 130ms + 350ms) backwards; }
+.plena.entra > h2, .plena.entra .tabla-c thead th { animation: emerge .7s var(--sale) .1s backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.escena { view-transition-name: escena; }
+::view-transition-old(escena) { animation: vt-fuera .3s var(--sale) both; }
+::view-transition-new(escena) { animation: vt-dentro .5s var(--sale) both; }
+html[data-vt="idea"]::view-transition-old(escena) { animation: vt-funde .28s ease-out both; }
+html[data-vt="idea"]::view-transition-new(escena) { animation: vt-aparece .3s ease-out both; }
+html[data-vt="cap"]::view-transition-old(escena) { animation: vt-empuja .7s var(--sale) both; }
+html[data-vt="cap"]::view-transition-new(escena) { animation: vt-cortina .75s var(--sale) both; }
+html[data-vt="cap"][data-atras]::view-transition-new(escena) { animation-name: vt-cortina-atras; }
+@keyframes vt-funde { to { opacity: 0; } }
+@keyframes vt-aparece { from { opacity: 0; } }
+@keyframes vt-empuja { to { transform: translateX(calc(var(--dir, 1) * -14%)); opacity: .3; } }
+@keyframes vt-cortina { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes vt-cortina-atras { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes vt-fuera { to { opacity: 0; transform: translateX(calc(var(--dir, 1) * -30px)); } }
+@keyframes vt-dentro { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 30px)); } }
+</style>
+
+<div class="app">
+  <header class="arriba"><div class="donde" id="donde"></div><div class="pasos-m" id="pasos" aria-hidden="true"></div><span class="avance" id="avance"></span></header>
+  <main class="escena" id="escena"></main>
+  <nav class="pie" aria-label="Avanzar por la presentación">
+    <button type="button" class="atras" id="ant"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg>Anterior</button>
+    <button type="button" class="sig" id="sig"><span id="sig-t">Siguiente</span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button>
+  </nav>
+</div>
+
+<script>
+const E = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const TIC = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 3.5 3.5L12 4"/></svg>';
+const QR = `<svg viewBox="0 0 9 9" aria-hidden="true">${[..."111010111100010001101010101100000001010101010101110001111000100100111010111"].map((b, i) => b === "1" ? `<rect x="${i % 9}" y="${Math.floor(i / 9)}" width="1" height="1"/>` : "").join("")}</svg>`;
+const PUB = "Dato publicado", EST = "Estimación", ESCE = "Escenario calculado", PEND = "Pendiente de confirmar";
+const CAPS = [
+  { t: "Mejorar lo que ya existe", l: "Dos medidas sin obra y de coste bajo: visibilidad en los mapas y avisos al cliente.", ideas: ["maps", "whatsapp"] },
+  { t: "Aprovechar el local", l: "Dos usos para la pared y el escaparate de locales que ya están en funcionamiento.", ideas: ["paqueteria", "pantalla"] },
+  { t: "Abrir nuevos servicios", l: "Cuatro servicios nuevos. Requieren más inversión, más dedicación o personal.", ideas: ["zapatillas", "perros", "empresas", "planchado"] }
+];
+/* orig: número de la idea en la ficha original. Cada cifra lleva su tipo: publicado, estimación, escenario o pendiente. */
+const IDEAS = {
+  maps: { orig: 2, foto: 2, pos: "33%", lama: "36%", org: "32% 60%", corto: "Google y Apple Maps", alt: "Recreación: un móvil con un mapa delante de una lavandería", demo: "telMaps",
+    que: "Fichas completas en Google Maps y Apple Maps, para que cada local aparezca al buscar «lavandería cerca».",
+    como: ["La búsqueda acaba en la puerta del local.", ["Alguien busca desde la calle.", "Ve la ficha: horario, fotos, precios y reseñas.", "Pulsa «Cómo llegar»."], ""],
+    pros: ["Las dos plataformas son gratuitas.", "Llega a quien ya está buscando una lavandería.", "Google muestra las llamadas, rutas y visitas de cada ficha."],
+    contras: ["No garantiza la primera posición: Google ordena por distancia, relevancia y reputación.", "Las reseñas negativas también son públicas.", "Hay que responder reseñas y mantener los horarios."],
+    cifras: [["Inversión", "0 € en plataformas", PUB, "Aparte, fotos de cada local y un QR impreso para pedir reseñas."], ["Dedicación", "≈ 15 min a la semana", EST, "Responder reseñas y revisar horarios."], ["Ventas al año · 4 locales", "≈ 2.050 € sin IVA", ESCE, "2 clientes nuevos a la semana por local, a 6 € con IVA por visita."]],
+    cuenta: ["Solo las ventas adicionales.", "El agua, la luz y el detergente de esos lavados, ni el tiempo dedicado."],
+    evid: [[PUB, "Google: con el perfil completo, un 70 % más de probabilidad de visita. No cita estudio ni año."], [PUB, "BrightLocal 2026: el 97 % de los consumidores lee reseñas de negocios locales. Encuesta en EE. UU."], [PEND, "Los 2 clientes por semana y los 6 € por visita son supuestos."]],
+    falta: ["Qué locales aparecen hoy en cada plataforma.", "Quién gestiona las fichas: el propietario o Ecolaundry."],
+    comprobar: "Buscar diez términos desde la puerta de cada local y comparar llamadas, rutas y visitas un mes antes y un mes después.",
+    comp: ["0 €", "0 €", "≈ 15 min a la semana", "2–4 semanas", "Cuántos clientes nuevos trae"],
+    fuentes: [["Google", "https://support.google.com/business/answer/10515606?hl=en"], ["BrightLocal", "https://brightlocal.com/local-consumer-review-survey/"]] },
+  whatsapp: { orig: 3, foto: 3, pos: "0%", org: "15% 42%", corto: "Mensaje automatizado de WhatsApp", alt: "Recreación: un código QR en una lavadora", demo: "telAviso",
+    que: "Un mensaje automático de WhatsApp avisa al cliente cinco minutos antes de que termine su lavadora.",
+    como: ["El cliente indica el tiempo y el sistema programa el aviso.", ["Escanea el QR de la lavadora.", "Indica los minutos que marca.", "El sistema le envía el aviso a su hora."], "Enviar publicidad exige un permiso expreso y separado."],
+    pros: ["Reduce la ropa olvidada en las máquinas.", "Una vez montado, el envío es automático.", "Crea una lista de clientes con permiso para recibir novedades."],
+    contras: ["Depende de que el cliente dé su teléfono.", "La publicidad requiere un consentimiento aparte.", "La app de Ecolaundry puede cubrir ya parte de la función."],
+    cifras: [["Desarrollo inicial", "Sin presupuesto", PEND, "Página web, QR por máquina y alta en un proveedor de WhatsApp."], ["Mensajes al mes", "≈ 100 €", ESCE, "2.400 avisos a 0,0166 € y una campaña a 1.000 contactos a 0,0585 €, con tarifas publicadas."], ["Ventas al mes de esa campaña", "≈ 130 € sin IVA", ESCE, "Responde el 2 % de los contactos y gasta 8 € con IVA."]],
+    cuenta: ["Las tarifas de Meta vigentes desde octubre de 2026.", "El desarrollo, la cuota del proveedor y el IVA de los mensajes."],
+    evid: [[PUB, "Meta, España: 0,0166 € por mensaje de aviso y 0,0585 € por mensaje de publicidad."], [PEND, "Los 1.200 lavados al mes, los 1.000 contactos y el 2 % de respuesta son supuestos."]],
+    falta: ["Si la app de Ecolaundry ya avisa al terminar el ciclo.", "Qué parte de los clientes da su teléfono y acepta publicidad."],
+    comprobar: "Un mes con QR en las máquinas de un local, contando usos y permisos concedidos.",
+    comp: ["Sin presupuesto", "≈ 100 € al mes, más proveedor", "Una revisión al mes", "3–6 semanas", "Si la app de Ecolaundry ya lo hace"],
+    fuentes: [["Whautomate", "https://whautomate.com/whatsapp-business-api-pricing-spain"], ["Meetergo", "https://meetergo.com/es/blog/whatsapp-business-precio"]] },
+  paqueteria: { orig: 1, foto: 1, pos: "45%", org: "36% 46%", corto: "Punto de paquetería", alt: "Recreación: una taquilla de paquetería junto a las lavadoras", demo: "planoPaq",
+    que: "Una taquilla automática de paquetería, de un operador como InPost o Amazon, dentro del local.",
+    como: ["El operador instala y gestiona el equipo.", ["El local cede unos 2 metros de pared.", "El vecino entra, recoge con un código y sale.", "No interviene personal de la lavandería."], ""],
+    pros: ["Los operadores declaran que asumen el equipo, la instalación y el mantenimiento.", "No necesita personal.", "Ya existe en lavanderías: Gira Gira, en Madrid, tiene taquillas en 5 de sus 6 locales."],
+    contras: ["El operador decide si acepta cada dirección.", "Ningún operador publica cuánto paga al local.", "Ocupa pared y trae a un local sin vigilancia a personas que no lavan."],
+    cifras: [["Inversión", "0 €", PUB, "InPost, y La Wash sobre Amazon: el operador cubre equipo, instalación y mantenimiento."], ["Dedicación", "Ninguna", PUB, "La reposición, el mantenimiento y la atención al usuario son del operador."], ["Remuneración al local", "Sin cifra publicada", PEND, "InPost menciona una compensación y no indica el importe."]],
+    cuenta: ["Lo que declaran los operadores en sus páginas.", "La luz del mueble, si la consume, ni las condiciones del contrato."],
+    evid: [[PUB, "CNMC, 2025: el 9,4 % de los paquetes se entrega en puntos alternativos, y los puntos de conveniencia crecen un 36,4 %."], [PUB, "Una taquilla de Correos en Vitoria gestionó 5.200 envíos en 2022. Los puntos atendidos cobran unos 0,30 € por paquete; no es una tarifa para taquillas."], [PUB, "InPost afirma que el 78 % de sus usuarios compra en el local. No cita estudio."]],
+    falta: ["La remuneración y la permanencia del contrato.", "Si el operador acepta cada dirección y si Ecolaundry lo permite."],
+    comprobar: "Solicitar a los operadores la valoración de los cuatro locales; la solicitud es gratuita.",
+    comp: ["0 €", "0 €; luz sin confirmar", "Ninguna", "3–5 semanas", "Cuánto paga el operador"],
+    fuentes: [["CNMC, vía Marketing4eCommerce", "https://marketing4ecommerce.net/el-ecommerce-transforma-la-paqueteria-en-espana/"], ["InPost", "https://www.inpost.es/como-instalar-un-locker-inpost-en-tu-comercio/"], ["La Wash", "https://lawash.es/la-wash-y-amazon-se-unen-para-maximizar-tu-franquicia/"], ["Gira Gira", "https://lavanderiagiragira.es/blog/taquillas-paqueteria-amazon-gls-inpost-lavanderia/"], ["Gasteiz Hoy", "https://www.gasteizhoy.com/comerciantes-vitorianos-hasta-1200-euros-extra-mes/"]] },
+  pantalla: { orig: 4, foto: 4, pos: "40%", lama: "30%", org: "32% 45%", corto: "Pantalla en el escaparate", alt: "Recreación: una pantalla de anuncios en el escaparate", demo: "led",
+    que: "Una pantalla en el escaparate que emite anuncios de pago de comercios cercanos.",
+    como: ["Los anuncios rotan durante todo el día.", ["El comercio envía su cartel.", "Paga una cuota mensual.", "El anuncio se emite en rotación con las promociones del local."], ""],
+    pros: ["Da uso comercial a un escaparate que hoy no genera ingresos.", "El ingreso no depende del número de lavados.", "Sirve también para las promociones del local."],
+    contras: ["Hay que vender los anuncios comercio a comercio y renovarlos.", "La cuota del escenario, 100 €, supera la de una red existente: 20–60 €.", "Puede requerir permiso de Ecolaundry y del ayuntamiento."],
+    cifras: [["Inversión · 4 pantallas", "3.000–5.500 €", PUB, "De 758 a 1.364 € por pantalla de escaparate. IVA e instalación sin aclarar."], ["Ingresos al año · 4 pantallas", "9.600 € sin IVA", ESCE, "2 anunciantes por pantalla a 100 € al mes."], ["Resultado tras el software", "≈ 9.100 €", EST, "Unos 40 € al mes de programa de gestión para las cuatro."]],
+    cuenta: ["Las cuotas de los anunciantes y el programa de gestión.", "La compra de las pantallas, la instalación, la electricidad y las horas de venta."],
+    evid: [[PUB, "CM2 cobra 20, 40 o 60 € al mes más IVA por pantalla, según la duración del anuncio."], [ESCE, "Con esas cuotas, los ingresos serían de 1.900 a 5.800 € al año en 4 pantallas."], [PEND, "Que haya comercios dispuestos a pagar 100 € al mes."]],
+    falta: ["La demanda de anunciantes en cada zona.", "Las condiciones de Ecolaundry y la normativa municipal."],
+    comprobar: "Ofrecer el espacio a diez comercios del entorno antes de comprar ninguna pantalla.",
+    comp: ["3.000–5.500 €", "≈ 40 € al mes", "Horas al mes, más la venta", "1–2 meses", "Si hay anunciantes a 100 €"],
+    fuentes: [["CM2", "https://www.cm2.es/"], ["Full Led Color", "https://fullledcolor.es/pantallas-led-para-farmacias"]] },
+  zapatillas: { orig: 5, foto: 5, pos: "12%", org: "40% 45%", corto: "Lavadora de zapatillas", alt: "Recreación: una lavadora de zapatillas y un armario secador", demo: "tira",
+    tira: [["Lavar", "Con detergente específico", "Duración no publicada"], ["Centrifugado extra", "2 minutos", "Antes de pasar a la secadora"], ["Secar", "15–40 minutos", "Según el tipo de calzado"]],
+    que: "Una lavadora y una secadora de autoservicio diseñadas para zapatillas.",
+    como: ["El fabricante japonés AQUA vende el conjunto a lavanderías.", null, "Capacidad publicada: 2 pares de adulto o 4 de niño por ciclo."],
+    pros: ["No se ha localizado ninguna lavandería de autoservicio en España que lo ofrezca.", "Según el fabricante, el secado a baja temperatura no daña la goma ni los adhesivos.", "Atrae a un cliente distinto del habitual."],
+    contras: ["El fabricante excluye el calzado de cuero y el que lleva piezas metálicas, como los tacos.", "Funciona a 100 V; no consta versión europea ni marcado CE.", "No hay precio publicado ni datos de demanda en España."],
+    cifras: [["Inversión", "Sin precio publicado", EST, "Punto de partida: 4.000–5.000 € por local, sin presupuesto."], ["Dedicación", "Como otra máquina", EST, "Limpieza de cepillos y reposición del detergente específico."], ["Ventas al año · un local", "≈ 3.600 € sin IVA", ESCE, "2 usos al día a 6 € con IVA."]],
+    cuenta: ["Solo las ventas del servicio.", "El agua, la luz, el detergente, el mantenimiento y la compra de las máquinas."],
+    evid: [[PUB, "AQUA: 2 pares de adulto o 4 de niño; secado de 15 a 40 minutos; 100 V; sin cuero ni piezas metálicas."], [PEND, "El precio de 6 € y los 2 usos al día son supuestos. No hay medición de demanda."]],
+    falta: ["El precio, la importación y la homologación para 230 V.", "Cuántos clientes lo usarían y a qué precio."],
+    comprobar: "Sondeo con cartel y QR en un local durante un mes, y solicitud de presupuesto a fabricantes.",
+    comp: ["Sin precio publicado", "Consumos sin medir", "Como otra máquina", "2–4 meses", "Demanda y homologación"],
+    fuentes: [["AQUA", "https://aqua-has.com/biz/en/products/sneaker-laundry/"]] },
+  perros: { orig: 7, foto: 7, pos: "20%", lama: "32%", org: "40% 50%", corto: "Lavadero de perros", alt: "Recreación: una máquina de autolavado con un perro", demo: "planoPerros",
+    que: "Una máquina de autolavado para perros, instalada en una zona acondicionada de la lavandería.",
+    como: ["El cliente baña y seca al perro él mismo, con pago en la máquina.", ["Bañera elevada con ducha, champú y secador.", "Necesita unos 6 m², agua, desagüe y corriente a 230 V.", "La zona se limpia a diario."], "Una mampara o una entrada propia son opcionales, según la distribución del local."],
+    pros: ["Funciona sin personal y con pago en máquina, como el resto del local.", "En Gijón hay unos 43.000 perros censados, según El Español.", "El fabricante calcula unos 0,54 € de consumos por lavado."],
+    contras: ["Hay que adecuar la zona: toma de agua, desagüe con filtro de pelo y corriente.", "Pelo y agua junto a la zona de ropa: necesita limpieza frecuente, unas 8 horas a la semana según un análisis del sector.", "Ya hay al menos tres autolavados de mascotas en Gijón."],
+    cifras: [["Equipo", "Desde 7.990 € + IVA", PUB, "Precio de la máquina según el fabricante."], ["Adecuación de la zona", "Sin presupuesto", PEND, "Agua, desagüe y corriente. Depende de cada local."], ["Dedicación", "≈ 8 h a la semana", PUB, "Rolty: limpieza, reposición de producto y recaudación."], ["Resultado al mes · una máquina", "≈ 540 €", ESCE, "5 lavados al día a 6 € con IVA, menos consumos y 120 € de limpieza."]],
+    cuenta: ["Ventas sin IVA, consumos según el fabricante y limpieza.", "El equipo, la adecuación de la zona, la licencia, el seguro y los impuestos."],
+    evid: [[PUB, "MAC: máquina desde 7.990 € más IVA, en un espacio desde 6 m² con agua, desagüe y 230 V."], [PUB, "Rolty: tique de unos 6 €, de 150 a 430 lavados al mes y recuperación en unos 21 meses. Sus cifras no coinciden entre sí."], [PEND, "Los 5 lavados al día son un supuesto."]],
+    falta: ["Qué local tiene unos 6 m² libres con agua y desagüe cerca.", "El coste de adecuar la zona, la licencia de actividad, el vertido y el permiso de Ecolaundry."],
+    comprobar: "Contar el uso de los autolavados existentes y pedir presupuesto del equipo y de la adecuación.",
+    comp: ["Desde 7.990 € + IVA, más adecuación", "Consumos y limpieza", "≈ 8 h a la semana", "2–4 meses", "Demanda, con tres competidores"],
+    fuentes: [["El Español", "https://www.elespanol.com/mascotario/20260214/perros-frente-menores-anos-comunidad-espana-duplica-numero-mascotas/1003744125697_0.html"], ["MAC", "https://maquinaautolavadomascotas.es/"], ["Rolty", "https://rolty.com/modelos/autolavado-de-mascotas"]] },
+  empresas: { orig: 6, foto: 6, pos: "30%", org: "36% 55%", corto: "Servicio para empresas", alt: "Recreación: una furgoneta con ropa limpia delante de una lavandería", demo: "tira",
+    tira: [["Recogida", "En el negocio cliente", "Ropa que no se plancha"], ["Lavado", "En horas de poco uso", "Con las máquinas del local"], ["Entrega", "Ropa doblada", "Factura mensual por kilo"]],
+    que: "Recogida, lavado y entrega de ropa para gimnasios, clubes y otros negocios.",
+    como: ["Una persona con furgoneta usa las máquinas en las horas de menos uso.", null, "Comparte persona y furgoneta con «Lavado y planchado»."],
+    pros: ["Usa máquinas y locales que ya existen.", "Los contratos dan ingresos recurrentes.", "Hay precios de referencia publicados: de 1,50 a 1,80 € por kilo."],
+    contras: ["Exige contratar a una persona y coordinar rutas e incidencias.", "Tiene un coste fijo de unos 2.350 € al mes desde el primer día.", "Sin calandra no admite sábanas ni mantelería."],
+    cifras: [["Coste fijo al mes", "≈ 2.350 €", PUB, "Empleado con salario mínimo, 1.882 €, y furgoneta desde 300 €. La gasolina es una estimación."], ["Punto de equilibrio", "≈ 1.570 kg al mes", ESCE, "1,80 € por kilo, menos 0,30 € estimados de agua, luz y jabón."], ["Resultado al mes con 3.000 kg", "≈ 2.150 €", ESCE, "Son 136 kg al día: 9 cargas de 15 kg, además de recoger y entregar."]],
+    cuenta: ["Empleado, furgoneta, gasolina y consumos estimados.", "El seguro, la gestión, el IVA y los impuestos. Si se suma el planchado, el coste fijo es uno y la capacidad también."],
+    evid: [[PUB, "Lavanderías industriales de Málaga y Granada: de 1,50 a 1,80 € por kilo. No indican si incluye IVA."], [PUB, "Gijón cerró 2025 con 2.178 viviendas turísticas y 10.618 plazas."], [PEND, "Que una sola persona pueda recoger, lavar y entregar 136 kg al día."]],
+    falta: ["Clientes dispuestos a contratar, y a qué precio.", "La licencia para lavar a terceros, el seguro y el coste real por kilo."],
+    comprobar: "Compromiso por escrito de cinco clientes antes de contratar, y un piloto a media jornada.",
+    comp: ["0 €", "≈ 2.350 € al mes", "Gestión semanal", "2–3 meses", "Clientes y capacidad"],
+    fuentes: [["Lavandería industrial de Málaga", "https://lavanderiaindustrialmalaga.com/servicios-lavanderia-industrial-malaga/"], ["Lavandería industrial de Granada", "https://lavanderiaindustrialgranada.com/"], ["Gestoría 24/7", "https://gestoria247.com/blog/smi-2026-cuanto-cuesta-a-la-empresa"], ["Motor16", "https://www.motor16.com/las-ultimas-noticias/renting-furgoneta-autonomos-2026-2/"], ["Asturias Mundial", "https://www.asturiasmundial.com/noticia/142932/pisos-turisticos-disparan-ano-gijon-ya-son-60-plazas-duplican-hoteleras"]] },
+  planchado: { orig: 8, foto: 8, pos: "8%", org: "34% 45%", corto: "Lavado y planchado", alt: "Recreación: bolsas numeradas, una báscula y ropa planchada", demo: "tira",
+    tira: [["Entrega", "El cliente pesa la bolsa", "Paga por kilo"], ["Proceso", "Lavado, doblado y planchado", "En un local central"], ["Recogida", "En el mismo local", "Al final del día"]],
+    que: "El cliente deja una bolsa de ropa y la recoge lavada, doblada y planchada. Se paga por kilo.",
+    como: ["La bolsa se entrega y se recoge en el mismo local.", null, "En uno de los locales ya hay una persona planchando."],
+    pros: ["El precio por kilo publicado es muy superior al del autoservicio.", "Cada local sirve de punto de entrega.", "En uno de los locales ya se plancha."],
+    contras: ["Requiere una persona dedicada y, entre locales, una furgoneta.", "El local responde de la ropa del cliente: seguro y etiquetado.", "No está medido cuánto lava y plancha una persona al día."],
+    cifras: [["Coste fijo al mes", "≈ 2.300 €", PUB, "Empleado con salario mínimo y furgoneta. Aparte, planchadora desde 2.000 € sin IVA."], ["Punto de equilibrio", "≈ 410 kg al mes", ESCE, "8 € con IVA por kilo de media, menos 1 € estimado de consumos."], ["Resultado al mes con 600 kg", "≈ 1.070 €", ESCE, "Son unas 5 bolsas de 5 kg al día."]],
+    cuenta: ["Ventas sin IVA, empleado, furgoneta y consumos estimados.", "La planchadora, el seguro, la gestión y los impuestos. Si se suma el servicio para empresas, el coste fijo es uno y la capacidad también."],
+    evid: [[PUB, "Una lavandería del Maresme cobra 5,75 € por kilo sin plancha y 11,80 € con plancha, con IVA y recogida a domicilio."], [PUB, "Planchadoras de rodillo compactas: de 2.000 a 2.350 € sin IVA."], [PEND, "El precio medio de 8 € y los kilos al mes son supuestos."]],
+    falta: ["Cuántos kilos lava y plancha una persona al día.", "La demanda en Gijón y el coste del seguro."],
+    comprobar: "Datos de la persona que ya plancha y un mes de servicio en ese local, sin furgoneta.",
+    comp: ["Desde 2.000 €", "≈ 2.300 € al mes", "Gestión diaria", "3–6 meses", "Capacidad por persona"],
+    fuentes: [["Lavandería del Maresme", "https://www.lavanderiaindustrialmaresme.es/particulares"], ["Hostelería10", "https://hosteleria10.com/recursos/catalogos/catalogo-calandras-planchadoras-hosteleria10.pdf"], ["Gestoría 24/7", "https://gestoria247.com/blog/smi-2026-cuanto-cuesta-a-la-empresa"]] }
+};
+const ORDEN = CAPS.flatMap(c => c.ideas);
+ORDEN.forEach(id => { IDEAS[id].id = id; IDEAS[id].cap = CAPS.findIndex(c => c.ideas.includes(id)); });
+
+/* Escenas y momentos: cada pulsación de «Siguiente» avanza un momento. */
+const ESC = [{ t: "portada", n: 1 }, { t: "leer", n: 1 }];
+CAPS.forEach((c, k) => { ESC.push({ t: "cap", cap: k, n: 1 }); c.ideas.forEach(id => ESC.push({ t: "idea", id, n: 5 })); });
+ESC.push({ t: "compara", n: 3 }, { t: "fuentes", n: 1 });
+const MOM = []; ESC.forEach((e, k) => { for (let m = 0; m < e.n; m++) MOM.push([k, m]); });
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const TIPO = { telMaps: "tel", telAviso: "tel", planoPaq: "plano", planoPerros: "plano", led: "led", tira: "tira" };
+const img = (d, vacio, pos) => `<img src="img/idea-${d.foto}.jpg" alt="${vacio ? "" : d.alt}" style="object-position:${pos || d.pos} 50%;transform-origin:${d.org}">`;
+
+/* ---------- Demostraciones del escenario (se reproducen solas) ---------- */
+const DEMOS = {
+  telMaps: () => `<div class="demo tel"><div class="movil" data-p="0" data-auto aria-hidden="true">
+      <div class="capa" data-c="0"><div class="busca"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg>lavandería cerca</div>
+        <div class="mapa"><i class="pin" style="left:18%;top:20%"></i><i class="pin" style="left:78%;top:60%"></i><i class="pin tu" style="left:48%;top:44%"></i><span class="eti" style="left:36%;top:64%">Tu local</span></div><div></div></div>
+      <div class="capa" data-c="1"><div class="mapa" style="height:110px"><i class="pin tu" style="left:46%;top:36%"></i></div>
+        <div class="ficha-m"><b>Tu lavandería</b><ul><li>${TIC}Horario al día</li><li>${TIC}Fotos reales</li><li>${TIC}Precios</li><li>${TIC}Reseñas respondidas</li></ul><div class="llegar">Cómo llegar</div></div><div></div></div>
+      <div class="capa" data-c="2"><div class="busca">Ruta a tu lavandería</div>
+        <div class="mapa"><svg class="ruta-m" viewBox="0 0 100 160" preserveAspectRatio="none"><path d="M18 140 L18 112 L52 112 L52 74 L70 74 L70 44"/></svg><i class="pin tu" style="left:63%;top:16%"></i><span class="eti" style="left:8%;top:84%">Tú</span></div><div></div></div>
+    </div></div>`,
+  telAviso: () => `<div class="demo tel"><div class="movil" data-p="0" data-auto aria-hidden="true">
+      <div class="capa una escaner" data-c="0">${QR}<span>Escanea el código</span></div>
+      <div class="capa una resto" data-c="1"><b>¿Cuánto marca tu lavadora?</b><span>15 min</span><span class="si">30 min</span><span>45 min</span></div>
+      <div class="capa una bloqueo" data-c="2"><p class="hora">18:25</p><div class="noti"><small>Aviso · a los 25 min</small>Tu lavadora termina en 5 minutos.</div></div>
+    </div></div>`,
+  planoPaq: () => `<div class="lavado"></div><div class="demo plano-d"><svg class="plano" viewBox="0 0 640 340" role="img" aria-label="Esquema de un local tipo: la taquilla en la pared y el recorrido de quien recoge un paquete">
+      <rect class="muro" x="20" y="20" width="600" height="280" rx="6"/><rect x="290" y="296" width="70" height="8" fill="#F6F8F2"/>
+      ${[0, 1, 2, 3, 4, 5].map(i => `<rect class="maq" x="${150 + i * 62}" y="28" width="52" height="52" rx="6"/><circle class="ojo" cx="${176 + i * 62}" cy="54" r="16"/>`).join("")}
+      ${[0, 1, 2].map(i => `<rect class="maq" x="560" y="${110 + i * 58}" width="52" height="48" rx="6"/>`).join("")}
+      <rect class="maq" x="330" y="150" width="150" height="50" rx="6"/><text x="405" y="181" text-anchor="middle">Mesa</text>
+      <rect class="marca" x="24" y="96" width="30" height="140" rx="5"/><text class="fuerte" x="66" y="122">Taquilla</text><text x="66" y="144">2 m de pared</text>
+      <text x="325" y="328" text-anchor="middle">Entrada</text><text x="336" y="106" text-anchor="middle">Lavadoras</text>
+      <path class="traza" id="cam-a" pathLength="1" d="M325 300 L325 250 L80 190 L325 250 L325 300"/>
+      <circle class="quien" r="11"><animateMotion class="mov" dur="3.2s" begin="indefinite" fill="freeze"><mpath href="#cam-a"/></animateMotion></circle>
+    </svg></div>`,
+  planoPerros: () => `<div class="lavado"></div><div class="demo plano-d"><svg class="plano" viewBox="0 0 640 370" role="img" aria-label="Esquema: zona para mascotas dentro de la lavandería, con la máquina de autolavado">
+      <rect class="muro" x="20" y="20" width="600" height="300" rx="6"/>
+      ${[0, 1, 2, 3, 4].map(i => `<rect class="maq" x="${40 + i * 62}" y="28" width="52" height="52" rx="6"/><circle class="ojo" cx="${66 + i * 62}" cy="54" r="16"/>`).join("")}
+      <text class="fuerte" x="200" y="190" text-anchor="middle">Zona de ropa</text>
+      <rect class="zona" x="404" y="146" width="210" height="168" rx="8"/>
+      <path d="M404 150 L404 312" fill="none" stroke="#48574B" stroke-width="3" stroke-dasharray="6 7"/>
+      <text class="fuerte" x="509" y="178" text-anchor="middle">Zona para</text><text class="fuerte" x="509" y="201" text-anchor="middle">mascotas</text>
+      <rect x="446" y="214" width="126" height="50" rx="10" fill="#fff" stroke="#1A2021" stroke-width="3"/><text x="509" y="245" text-anchor="middle" style="fill:#1A2021;font-weight:600">Autolavado</text>
+      <text x="509" y="298" text-anchor="middle">≈ 6 m²</text>
+      <path d="M406 348 L440 348" fill="none" stroke="#48574B" stroke-width="3" stroke-dasharray="6 7"/><text x="448" y="354">Mampara opcional</text>
+      <rect x="150" y="316" width="70" height="8" fill="#F6F8F2"/><text x="185" y="350" text-anchor="middle">Entrada</text>
+      <path class="traza" id="cam-b" pathLength="1" d="M185 322 L185 282 L428 282 L428 262"/>
+      <circle class="quien" r="11"><animateMotion class="mov" dur="2.4s" begin="indefinite" fill="freeze"><mpath href="#cam-b"/></animateMotion></circle>
+    </svg></div>`,
+  led: () => `<div class="demo led-d"><div class="led" data-auto aria-hidden="true">
+      <div class="anuncio on" data-k="0" style="background:#C96A1B;color:#fff"><b>Pan del día</b><span>Panadería del barrio</span></div>
+      <div class="anuncio" data-k="1" style="background:#1F4E8C;color:#fff"><b>Gafas en 1 hora</b><span>Óptica de la esquina</span></div>
+      <div class="anuncio" data-k="2" style="background:#64A70B;color:#1A2021"><b>Secado a mitad de precio los martes</b><span>Promoción del local</span></div>
+    </div></div>`,
+  tira: d => `<ol class="demo tira" data-auto style="--p:0">${d.tira.map((t, k) => `<li data-k="${k}" class="${k === 0 ? "on" : ""}"><span class="rot">${t[0]}</span><b>${t[1]}</b><span>${t[2]}</span></li>`).join("")}</ol>`
+};
+
+/* ---------- Pantallas ---------- */
+function pPortada() {
+  return `<section class="dos portada">
+    <div class="escenario"><div class="lamas">${["maps", "pantalla", "perros"].map((id, j) => `<figure style="--i:${j}">${img(IDEAS[id], false, IDEAS[id].lama)}</figure>`).join("")}</div></div>
+    <div class="lectura"><h1 class="h-heroe" style="--i:0">Ocho oportunidades de innovación para tus lavanderías</h1><p class="frase" style="--i:1">De cada una: cómo funciona, ventajas e inconvenientes, costes y lo que falta confirmar.</p><p class="nota" style="--i:2">Alejandro Kamuchey e Iker Garcinuño · noviembre de 2026</p></div>
+  </section>`;
+}
+function pLeer() {
+  return `<section class="plena"><h2 class="dice">Cada cifra indica de dónde sale</h2>
+    <ul class="leer">
+      <li data-d="0" style="--i:0"><b>${PUB}</b><span>Lo publica una fuente con nombre.</span></li>
+      <li data-d="0" style="--i:1"><b>${EST}</b><span>Cálculo propio, sin presupuesto ni medición detrás.</span></li>
+      <li data-d="0" style="--i:2"><b>${ESCE}</b><span>Resultado de aplicar supuestos. Cambia si cambian.</span></li>
+      <li data-d="0" style="--i:3"><b>${PEND}</b><span>Solo se sabe preguntando o midiendo en los locales.</span></li>
+    </ul>
+    <p class="nota" data-d="0" style="--i:5">Ninguna cifra procede de los locales.</p></section>`;
+}
+function pCap(k) {
+  const c = CAPS[k];
+  return `<section class="dos cap">
+    <div class="escenario"><div class="mosaico">${c.ideas.map((id, j) => `<figure style="--i:${j}">${img(IDEAS[id], true)}<figcaption>${IDEAS[id].corto}</figcaption></figure>`).join("")}</div></div>
+    <div class="lectura"><p class="cuenta" aria-hidden="true">${k + 1}</p><h2 class="h-heroe" style="font-size:clamp(34px,4.2vw,64px)">${c.t}</h2><p class="frase">${c.l}</p></div>
+  </section>`;
+}
+const lis = (a, desde = 0) => a.map((t, i) => `<li style="--i:${desde + i}">${t}</li>`).join("");
+function pIdea(d) {
+  const pasos = d.como[1] ? `<ol class="pasos">${d.como[1].map((t, k) => `<li data-k="${k}"><span>${t}</span></li>`).join("")}</ol>` : "";
+  return `<section class="dos idea d-${TIPO[d.demo]}" data-id="${d.id}">
+    <div class="escenario">
+      <figure class="foto">${img(d)}</figure>
+      ${DEMOS[d.demo](d)}
+      <div class="tinte"></div><div class="papel"></div>
+      <ul class="cifras ${d.cifras.length > 3 ? "cuatro" : ""}">${d.cifras.map((c, i) => `<li style="--i:${i}"><span class="rot">${c[0]}</span><b class="v">${c[1]}</b><span class="d"><b>${c[2]}.</b> ${c[3]}</span></li>`).join("")}</ul>
+      <div class="evid"><h3 style="--i:0">Evidencia disponible</h3><ul>${d.evid.map((e, i) => `<li class="${e[0] === PEND ? "pend" : ""}" style="--i:${i + 1}"><b>${e[0]}</b><span>${e[1]}</span></li>`).join("")}</ul></div>
+    </div>
+    <div class="lectura" aria-live="polite">
+      <p class="nombre">${d.corto}</p>
+      <div class="bloques">
+        <div class="bloque" data-solo="0"><h2 class="dice">${d.que}</h2></div>
+        <div class="bloque" data-solo="1"><p class="dice">${d.como[0]}</p>${pasos}${d.como[2] ? `<p class="nota" style="--i:3">${d.como[2]}</p>` : ""}</div>
+        <div class="bloque" data-solo="2"><div class="grupo pro"><h3>Ventajas</h3><ul>${lis(d.pros)}</ul></div><div class="grupo con"><h3>Inconvenientes</h3><ul>${lis(d.contras, 3)}</ul></div></div>
+        <div class="bloque" data-solo="3"><p class="dice">Inversión, costes y dedicación</p><div class="grupo"><p class="par" style="--i:3"><b>La cuenta incluye:</b> ${d.cuenta[0]}</p><p class="par" style="--i:4"><b>No incluye:</b> ${d.cuenta[1]}</p></div></div>
+        <div class="bloque" data-solo="4"><div class="grupo con"><h3>Falta confirmar</h3><ul>${lis(d.falta, 3)}</ul></div><div class="grupo"><h3>Cómo se comprobaría</h3><p class="par" style="--i:5">${d.comprobar}</p></div></div>
+      </div>
+    </div>
+  </section>`;
+}
+function pCompara() {
+  let filas = "";
+  CAPS.forEach((c, k) => { filas += `<tr class="cabcap" data-d="${k}" style="--i:0"><td colspan="6">${c.t}</td></tr>`;
+    c.ideas.forEach((id, j) => { const d = IDEAS[id]; filas += `<tr data-d="${k}" style="--i:${j + 1}"><td class="n">${d.corto}</td><td data-r="Inversión">${d.comp[0]}</td><td data-r="Coste recurrente">${d.comp[1]}</td><td data-r="Dedicación">${d.comp[2]}</td><td data-r="Plazo estimado">${d.comp[3]}</td><td data-r="Principal incógnita">${d.comp[4]}</td></tr>`; }); });
+  return `<section class="plena"><h2 class="dice">Comparación de las ocho opciones</h2>
+    <div class="tabla-c"><table><thead><tr><th>Opción</th><th>Inversión</th><th>Coste recurrente</th><th>Dedicación</th><th>Plazo estimado</th><th>Principal incógnita</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="nota" data-d="2" style="--i:6">Los plazos son estimaciones. El servicio para empresas y el lavado y planchado comparten persona y furgoneta: sus cifras no se suman.</p></section>`;
+}
+function pFuentes() {
+  return `<section class="plena"><h2 class="dice">Fuentes</h2>
+    <ul class="fuentes">${ORDEN.map((id, i) => { const d = IDEAS[id]; return `<li data-d="0" style="--i:${i * .4}"><b>${d.corto}.</b> ${d.fuentes.map(f => E(f[0], f[1])).join(", ")}.</li>`; }).join("")}</ul>
+    <p class="nota" data-d="0" style="--i:4">Consultadas el 28 de noviembre de 2026.</p></section>`;
+}
+
+/* ---------- Motor: un momento por pulsación ---------- */
+const esc = $("#escena");
+let pos = 0, escActual = -1, relojes = [];
+const html = e => e.t === "portada" ? pPortada() : e.t === "leer" ? pLeer() : e.t === "cap" ? pCap(e.cap) : e.t === "idea" ? pIdea(IDEAS[e.id]) : e.t === "compara" ? pCompara() : pFuentes();
+function paso(r, p) {
+  $$("[data-auto]", r).forEach(a => { a.dataset.p = p; a.style.setProperty("--p", p); });
+  $$("[data-k]", r).forEach(x => x.classList.toggle("on", Number(x.dataset.k) <= p));
+}
+function momento(m) {
+  relojes.forEach(clearTimeout); relojes = [];
+  const r = esc.firstElementChild; if (!r) return;
+  r.dataset.m = m;
+  $$(".bloque", r).forEach(b => b.classList.toggle("ve", Number(b.dataset.solo) === m));
+  $$("[data-d]", r).forEach(x => { x.classList.toggle("ve", Number(x.dataset.d) <= m); x.classList.toggle("ahora", Number(x.dataset.d) === m); });
+  if (r.classList.contains("idea")) {
+    if (m === 1 && !reduce) {
+      paso(r, 0);
+      relojes.push(setTimeout(() => paso(r, 1), 1500), setTimeout(() => paso(r, 2), 2700));
+      const mov = $(".mov", r); if (mov) relojes.push(setTimeout(() => { try { mov.parentNode.style.visibility = "visible"; mov.beginElement(); } catch (e) {} }, 1100));
+    } else paso(r, m === 0 ? -1 : 2);
+  }
+}
+function cabecera() {
+  const [k, m] = MOM[pos], e = ESC[k], d = e.id && IDEAS[e.id], cap = d ? CAPS[d.cap] : e.t === "cap" ? CAPS[e.cap] : null;
+  $("#donde").innerHTML = cap ? `<b>${cap.t}</b>${d ? " · " + d.corto : ""}` : e.t === "leer" ? "<b>Tipos de cifra</b>" : e.t === "compara" ? "<b>Comparación</b>" : e.t === "fuentes" ? "<b>Fuentes</b>" : "";
+  $("#pasos").innerHTML = e.n > 1 ? Array.from({ length: e.n }, (_, j) => `<i class="${j <= m ? "on" : ""}"></i>`).join("") : "";
+  $("#avance").style.setProperty("--w", pos / (MOM.length - 1));
+  $("#ant").disabled = pos === 0; $("#sig").disabled = pos === MOM.length - 1;
+  try { history.replaceState(null, "", "#p" + (pos + 1)); } catch (err) {}
+}
+function ir(p) {
+  p = Math.max(0, Math.min(MOM.length - 1, p)); if (p === pos && escActual >= 0) return;
+  const [k, m] = MOM[p], atras = p < pos; pos = p;
+  if (k === escActual) { momento(m); cabecera(); return; }
+  const raiz = document.documentElement;
+  raiz.style.setProperty("--dir", atras ? -1 : 1);
+  raiz.dataset.vt = ESC[k].t === "cap" ? "cap" : ESC[k].t === "idea" ? "idea" : "suave";
+  raiz.toggleAttribute("data-atras", atras);
+  /* Monta siempre la escena del momento actual: si se pulsa varias veces seguidas, gana la última. */
+  const monta = () => {
+    const [kk, mm] = MOM[pos]; if (kk === escActual) return;
+    relojes.forEach(clearTimeout); relojes = [];
+    esc.innerHTML = html(ESC[kk]); esc.firstElementChild.classList.add("entra"); esc.scrollTop = 0; escActual = kk; cabecera();
+    if (atras || reduce) momento(mm);
+  };
+  const arranca = () => setTimeout(() => { const [kk, mm] = MOM[pos]; if (escActual === kk && esc.firstElementChild.dataset.m !== String(mm)) momento(mm); }, 40);
+  if (document.startViewTransition && !reduce && escActual >= 0) { const vt = document.startViewTransition(monta); vt.updateCallbackDone.then(arranca, arranca); vt.ready.catch(() => {}); vt.finished.catch(() => {}); }
+  else { monta(); arranca(); }
+}
+$("#sig").addEventListener("click", () => ir(pos + 1));
+$("#ant").addEventListener("click", ev => { ir(pos - 1); if (ev.detail > 0) $("#sig").focus({ preventScroll: true }); });
+document.addEventListener("keydown", ev => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const enBoton = ev.target.closest("button, a");
+  if (ev.key === "ArrowRight" || ev.key === "PageDown") { ev.preventDefault(); ir(pos + 1); }
+  else if ((ev.key === " " || ev.key === "Enter") && !enBoton) { ev.preventDefault(); ir(pos + 1); }
+  else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); ir(pos - 1); }
+});
+Object.values(IDEAS).forEach(d => { const im = new Image(); im.src = `img/idea-${d.foto}.jpg`; });
+const inicial = Math.max(0, Math.min(MOM.length - 1, (parseInt(location.hash.slice(2), 10) || 1) - 1));
+pos = -1; ir(inicial);
+$("#sig").focus({ preventScroll: true });
+</script>
+
+</html>
